@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantras — Naam Jap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A84B12',
+        'on-primary': '#FFFFFF',
+        'saffron': '#E8731A',
+        'on-saffron': '#141413',
+        'saffron-soft': '#FFEDE5',
+        'on-saffron-soft': '#522300',
+        'deep-saffron': '#A84B12',
+        'on-deep-saffron': '#FFFFFF',
+        'terracotta': '#D97757',
+        'on-terracotta': '#141413',
+        'terracotta-soft': '#FFEDE6',
+        'on-terracotta-soft': '#562000',
+        'marigold': '#F2B134',
+        'on-marigold': '#141413',
+        'marigold-soft': '#FFEED9',
+        'on-marigold-soft': '#422C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-surface': '#FAF9F5',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#E6E3D8',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5E5B54',
+        'light-outline': '#76726A',
+        'light-outline-variant': '#E2DFD5',
+        'dark-surface': '#1A1815',
+        'dark-surface-container': '#262320',
+        'dark-surface-container-high': '#322E2A',
+        'dark-on-surface': '#FAF9F5',
+        'dark-on-surface-variant': '#B8B3AA',
+        'dark-outline': '#848078',
+        'dark-outline-variant': '#36322D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'devanagari': ['"Noto Serif Devanagari"', 'sans-serif'],
+        'title': ['"Alegreya"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'bead-tap': '150ms',
+        'surface-enter': '280ms',
+        'glow-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'bead-tap': '0ms',
+        'surface-enter': '0ms',
+        'glow-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'bead-tap': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'glow-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-saffron-soft selection:text-on-saffron-soft">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col gap-gutter-lg px-page-margin pt-gutter-xl pb-[104px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+          Mantras
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-md">
+          Choose a sacred chant for your daily jap
+        </p>
+      </div>
+      <button id="btn-open-custom" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-deep-saffron dark:text-saffron font-label text-label-md transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Custom</span>
+      </button>
+    </header>
+
+    <!-- Artistic Mantra Cards List -->
+    <main id="mantra-list" class="flex flex-col gap-gutter-md">
+
+      <!-- 1. Om -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mantra-id="om" class="relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Subtle Mandala Corner Art -->
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="pointer-events-none absolute -top-4 -right-4 w-28 h-28 text-terracotta opacity-20">
+          <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"></circle>
+          <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1"></circle>
+          <path d="M50 14 C56 30, 56 42, 50 50 C44 42, 44 30, 50 14 Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M50 86 C56 70, 56 58, 50 50 C44 58, 44 70, 50 86 Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M14 50 C30 44, 42 44, 50 50 C42 56, 30 56, 14 50 Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M86 50 C70 44, 58 44, 50 50 C58 56, 70 56, 86 50 Z" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+
+        <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+          <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="devanagari-lg">
+            ॐ
+          </h2>
+          <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Om
+          </p>
+        </header>
+
+        <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          The primordial sound of stillness, clarity, and universal awareness.
+        </p>
+
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <a href="../mantra-player/MantraPlayer.html" aria-label="Play Om" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </a>
+          <button type="button" class="use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Use for Jap</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- 2. Om Namah Shivaya (Active) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mantra-id="shiva" class="relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Subtle Lotus Corner Art -->
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="pointer-events-none absolute -top-3 -right-3 w-28 h-28 text-saffron opacity-20">
+          <path d="M50 18 C40 34, 38 48, 50 66 C62 48, 60 34, 50 18 Z" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M50 66 C32 58, 22 46, 18 28 C32 34, 42 44, 50 66 Z" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M50 66 C68 58, 78 46, 82 28 C68 34, 58 44, 50 66 Z" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M24 76 C38 82, 62 82, 76 76" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+        </svg>
+
+        <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+          <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="devanagari-lg">
+            ॐ नमः शिवाय
+          </h2>
+          <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Om Namah Shivaya
+          </p>
+        </header>
+
+        <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Panchakshari mantra bowing to the peaceful, auspicious inner Self.
+        </p>
+
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <a href="../mantra-player/MantraPlayer.html" aria-label="Play Om Namah Shivaya" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </a>
+          <button type="button" aria-pressed="true" class="use-jap-btn inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-xl rounded-full bg-saffron text-on-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            <span data-design-text-token="label-md">Selected for Jap</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- 3. Hare Krishna Mahamantra -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mantra-id="krishna" class="relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Subtle Sunrise Arc Corner Art -->
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="pointer-events-none absolute -top-3 -right-3 w-28 h-28 text-terracotta opacity-20">
+          <path d="M16 74 C30 34, 70 34, 84 74" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"></path>
+          <circle cx="50" cy="64" r="16" stroke="currentColor" stroke-width="1.2"></circle>
+          <path d="M50 20 L50 32 M26 32 L33 41 M74 32 L67 41" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+        </svg>
+
+        <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+          <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="devanagari-lg">
+            हरे कृष्ण हरे कृष्ण<br>कृष्ण कृष्ण हरे हरे
+          </h2>
+          <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Hare Krishna Mahamantra
+          </p>
+        </header>
+
+        <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Joyful devotional chant invoking love, grace, and remembrance.
+        </p>
+
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <a href="../mantra-player/MantraPlayer.html" aria-label="Play Hare Krishna Mahamantra" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </a>
+          <button type="button" class="use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Use for Jap</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- 4. Gayatri Mantra -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mantra-id="gayatri" class="relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Subtle Diya Corner Art -->
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="pointer-events-none absolute -top-3 -right-3 w-28 h-28 text-saffron opacity-20">
+          <path d="M50 22 C42 34, 42 46, 50 54 C58 46, 58 34, 50 22 Z" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M22 60 C22 76, 35 84, 50 84 C65 84, 78 76, 78 60 Z" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+
+        <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+          <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="devanagari-lg">
+            ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं
+          </h2>
+          <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Gayatri Mantra
+          </p>
+        </header>
+
+        <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Vedic dawn prayer for wisdom and luminous clarity of mind.
+        </p>
+
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <a href="../mantra-player/MantraPlayer.html" aria-label="Play Gayatri Mantra" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </a>
+          <button type="button" class="use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Use for Jap</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- 5. Shri Ram Jai Ram Jai Jai Ram -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mantra-id="ram" class="relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <!-- Subtle Mandala Corner Art -->
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="pointer-events-none absolute -top-4 -right-4 w-28 h-28 text-terracotta opacity-20">
+          <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1"></circle>
+          <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"></circle>
+          <circle cx="50" cy="50" r="6" stroke="currentColor" stroke-width="1"></circle>
+        </svg>
+
+        <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+          <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="devanagari-lg">
+            श्री राम जय राम जय जय राम
+          </h2>
+          <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Shri Ram Jai Ram Jai Jai Ram
+          </p>
+        </header>
+
+        <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Gentle, rhythmic Ram Naam chant for steadiness and devotion.
+        </p>
+
+        <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <a href="../mantra-player/MantraPlayer.html" aria-label="Play Shri Ram Jai Ram Jai Jai Ram" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </a>
+          <button type="button" class="use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Use for Jap</span>
+          </button>
+        </footer>
+      </article>
+
+    </main>
+
+  </div>
+
+  <!-- Add Custom Mantra Modal -->
+  <div id="custom-modal" hidden role="dialog" aria-modal="true" aria-labelledby="custom-title" class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/40 px-page-margin">
+    <form id="custom-form" class="w-full max-w-[350px] rounded-lg bg-light-surface dark:bg-dark-surface-container p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <h2 id="custom-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+        Add custom mantra
+      </h2>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="input-devanagari" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Devanagari or title
+        </label>
+        <input id="input-devanagari" type="text" required placeholder="ॐ नमो भगवते वासुदेवाय" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-devanagari text-body-lg text-light-on-surface dark:text-dark-on-surface focus:border-saffron focus:ring-saffron">
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="input-meaning" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Short note or meaning
+        </label>
+        <input id="input-meaning" type="text" placeholder="Personal morning sankalpa" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-saffron focus:ring-saffron">
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-custom" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md">
+          <span data-design-text-token="label-md">Save mantra</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Shared Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-4 gap-gutter-xs">
+      <a href="../jap/Jap.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Jap</span>
+      </a>
+      <a href="../mantras/Mantras.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-deep-saffron dark:text-saffron">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mantras</span>
+      </a>
+      <a href="../progress/Progress.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </a>
+      <a href="../settings/Settings.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const listEl = document.getElementById('mantra-list');
+      const modal = document.getElementById('custom-modal');
+
+      function bindUseForJap() {
+        const btns = Array.from(document.querySelectorAll('.use-jap-btn'));
+        btns.forEach((btn) => {
+          btn.onclick = () => {
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-pressed', String(active));
+              if (active) {
+                b.className = 'use-jap-btn inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-xl rounded-full bg-saffron text-on-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron';
+                b.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span data-design-text-token="label-md">Selected for Jap</span>';
+              } else {
+                b.className = 'use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]';
+                b.innerHTML = '<span data-design-text-token="label-md">Use for Jap</span>';
+              }
+            });
+          };
+        });
+      }
+      bindUseForJap();
+
+      document.getElementById('btn-open-custom').addEventListener('click', () => {
+        modal.hidden = false;
+      });
+      document.getElementById('cancel-custom').addEventListener('click', () => {
+        modal.hidden = true;
+      });
+
+      document.getElementById('custom-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('input-devanagari').value.trim();
+        const meaning = document.getElementById('input-meaning').value.trim() || 'Personal mantra for daily chanting.';
+        if (!title) return;
+
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-action');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.className = 'relative overflow-hidden rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md';
+        card.innerHTML = `
+          <header class="relative z-10 flex flex-col gap-gutter-xs pr-8">
+            <h2 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="devanagari-lg"></h2>
+          </header>
+          <p class="relative z-10 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+          <footer class="relative z-10 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <a href="../mantra-player/MantraPlayer.html" aria-label="Play custom mantra" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-deep-saffron dark:text-saffron border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+            </a>
+            <button type="button" class="use-jap-btn inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md">
+              <span data-design-text-token="label-md">Use for Jap</span>
+            </button>
+          </footer>
+        `;
+        card.querySelector('h2').textContent = title;
+        card.querySelector('p').textContent = meaning;
+        listEl.appendChild(card);
+        bindUseForJap();
+        e.target.reset();
+        modal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

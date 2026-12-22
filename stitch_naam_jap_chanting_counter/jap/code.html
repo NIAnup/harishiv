@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jap — Naam Jap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A84B12',
+        'on-primary': '#FFFFFF',
+        'saffron': '#E8731A',
+        'on-saffron': '#141413',
+        'saffron-soft': '#FFEDE5',
+        'on-saffron-soft': '#522300',
+        'deep-saffron': '#A84B12',
+        'on-deep-saffron': '#FFFFFF',
+        'terracotta': '#D97757',
+        'on-terracotta': '#141413',
+        'terracotta-soft': '#FFEDE6',
+        'on-terracotta-soft': '#562000',
+        'marigold': '#F2B134',
+        'on-marigold': '#141413',
+        'marigold-soft': '#FFEED9',
+        'on-marigold-soft': '#422C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-surface': '#FAF9F5',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#E6E3D8',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5E5B54',
+        'light-outline': '#76726A',
+        'light-outline-variant': '#E2DFD5',
+        'dark-surface': '#1A1815',
+        'dark-surface-container': '#262320',
+        'dark-surface-container-high': '#322E2A',
+        'dark-on-surface': '#FAF9F5',
+        'dark-on-surface-variant': '#B8B3AA',
+        'dark-outline': '#848078',
+        'dark-outline-variant': '#36322D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'devanagari': ['"Noto Serif Devanagari"', 'sans-serif'],
+        'title': ['"Alegreya"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'bead-tap': '150ms',
+        'surface-enter': '280ms',
+        'glow-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'bead-tap': '0ms',
+        'surface-enter': '0ms',
+        'glow-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'bead-tap': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'glow-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunrise-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(232, 115, 26, 0.20) 0%, rgba(242, 177, 52, 0.10) 42%, rgba(250, 249, 245, 0) 72%);
+    }
+    .dark .sunrise-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(232, 115, 26, 0.22) 0%, rgba(242, 177, 52, 0.08) 42%, rgba(26, 24, 21, 0) 72%);
+    }
+    .tap-ripple {
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    .tap-ripple:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-saffron-soft selection:text-on-saffron-soft">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between px-page-margin pt-gutter-xl pb-[104px] relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle hand-drawn sunrise temple line art at top -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[360px] h-[140px] opacity-25 text-terracotta">
+      <svg viewBox="0 0 360 140" fill="none" class="w-full h-full">
+        <path d="M60 110 C110 45, 250 45, 300 110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"></path>
+        <path d="M180 18 L180 32 M136 28 L143 40 M224 28 L217 40 M102 52 L113 60 M258 52 L247 60" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path>
+      </svg>
+    </div>
+
+    <!-- Top Header: Selected Mantra in Devanagari -->
+    <header class="relative z-10 flex flex-col items-center text-center gap-gutter-xs pt-gutter-xs">
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <!-- Subtle lotus line icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-deep-saffron dark:text-saffron">
+          <path d="M12 4C10 7 9 10 12 14C15 10 14 7 12 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M12 14C8 12 5 10 4 6C7 7 10 9 12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M12 14C16 12 19 10 20 6C17 7 14 9 12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M6 17C8.5 18.5 15.5 18.5 18 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Morning practice</span>
+      </div>
+
+      <h1 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs" data-design-text-token="devanagari-lg">
+        ॐ नमः शिवाय
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        Om Namah Shivaya
+      </p>
+    </header>
+
+    <!-- Celebration Banner (shown when 108 beads complete) -->
+    <div id="mala-celebration" hidden class="relative z-20 mx-auto w-full rounded-lg bg-marigold-soft border border-marigold px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-marigold text-on-marigold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+        </span>
+        <div>
+          <p class="font-label text-label-lg text-on-marigold-soft" data-design-text-token="label-lg">108 beads complete</p>
+          <p class="font-body text-body-md text-on-marigold-soft" data-design-text-token="body-md">1 mala offered in stillness</p>
+        </div>
+      </div>
+      <button id="dismiss-celebration" type="button" aria-label="Dismiss celebration" class="w-10 h-10 rounded-full flex items-center justify-center text-on-marigold-soft hover:bg-marigold/20">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- HERO: 108-Bead Mala Ring with Soft Saffron Sunrise Glow -->
+    <main class="relative z-10 flex flex-col items-center justify-center my-gutter-lg">
+      <div class="relative w-[308px] h-[308px] flex items-center justify-center">
+        <!-- Soft Saffron Sunrise Glow -->
+        <div aria-hidden="true" class="sunrise-glow absolute -inset-8 rounded-full pointer-events-none"></div>
+
+        <!-- Subtle Mandala Ring Line Art -->
+        <svg aria-hidden="true" viewBox="0 0 320 320" class="absolute inset-0 w-full h-full pointer-events-none text-terracotta opacity-20">
+          <circle cx="160" cy="160" r="146" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 6"></circle>
+          <circle cx="160" cy="160" r="110" fill="none" stroke="currentColor" stroke-width="0.75"></circle>
+        </svg>
+
+        <!-- 108-Bead Mala Ring SVG -->
+        <svg id="mala-ring-svg" viewBox="0 0 320 320" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <!-- Beads rendered dynamically by inline script for exact 108-bead geometry -->
+        </svg>
+
+        <!-- Large Circular Tap Area in Center -->
+        <button id="chant-center-btn" type="button" aria-label="Tap to count mantra bead" class="tap-ripple relative z-10 w-[196px] h-[196px] rounded-full bg-light-surface-container dark:bg-dark-surface-container shadow-[0_10px_32px_rgba(20,20,19,0.06)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.35)] border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron cursor-pointer">
+          <span id="bead-count" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums leading-none" data-design-text-token="display-lg-mobile">
+            54
+          </span>
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            of 108 beads
+          </span>
+          <span class="mt-gutter-xs inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-sm" data-design-text-token="label-sm">
+            Tap to chant
+          </span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Quiet Practice Stats + Controls + Eyes-Closed Lower Tap Zone -->
+    <section class="relative z-10 flex flex-col gap-gutter-md">
+      <!-- 3-Column Calm Stats Bar -->
+      <div class="grid grid-cols-3 gap-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-md text-center">
+        <div class="flex flex-col items-center">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Malas</span>
+          <span id="malas-count" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">3</span>
+        </div>
+        <div class="flex flex-col items-center border-x border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Today / Goal</span>
+          <span id="today-total" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">378<span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-body"> / 540</span></span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Streak</span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">14d</span>
+        </div>
+      </div>
+
+      <!-- Small Control Row: Undo, Reset, Sound, Vibration -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+        <button id="btn-undo" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Undo last bead" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">undo</span>
+        </button>
+
+        <button id="btn-reset" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset current mala" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">refresh</span>
+        </button>
+
+        <button id="btn-sound" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle bell sound" aria-pressed="true" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-saffron-soft text-on-saffron-soft transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95">
+          <span id="icon-sound" class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+        </button>
+
+        <button id="btn-vibrate" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle gentle vibration" aria-pressed="true" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-saffron-soft text-on-saffron-soft transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95">
+          <span id="icon-vibrate" class="material-symbols-outlined text-[22px]" aria-hidden="true">vibration</span>
+        </button>
+      </div>
+
+      <!-- Eyes-Closed Lower Tap Pad -->
+      <button id="chant-lower-btn" type="button" aria-label="Eyes-closed chanting tap area" class="tap-ripple w-full min-h-[76px] rounded-xl bg-light-surface-container/70 dark:bg-dark-surface-container/70 border border-dashed border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron cursor-pointer">
+        <span class="material-symbols-outlined text-[20px] text-terracotta" aria-hidden="true">touch_app</span>
+        <span class="font-body text-body-md" data-design-text-token="body-md">Tap here with eyes closed</span>
+      </button>
+    </section>
+
+  </div>
+
+  <!-- Reset Confirmation Dialog -->
+  <div id="reset-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reset-title" class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/40 px-page-margin">
+    <div class="w-full max-w-[340px] rounded-lg bg-light-surface dark:bg-dark-surface-container p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <h2 id="reset-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+        Reset current mala?
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        This clears the current bead count back to 0. Completed malas today remain saved.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Keep count</span>
+        </button>
+        <button id="confirm-reset" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-lg">
+          <span data-design-text-token="label-lg">Reset to 0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-4 gap-gutter-xs">
+      <a href="../jap/Jap.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-deep-saffron dark:text-saffron">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">self_improvement</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Jap</span>
+      </a>
+      <a href="#mantras" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mantras</span>
+      </a>
+      <a href="../progress/Progress.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </a>
+      <a href="#settings" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const TOTAL_BEADS = 108;
+      let currentCount = 54;
+      let malasCompleted = 3;
+      let todayTotal = 378;
+      const dailyGoal = 540;
+      let soundOn = true;
+      let vibrateOn = true;
+
+      const svg = document.getElementById('mala-ring-svg');
+      const countEl = document.getElementById('bead-count');
+      const malasEl = document.getElementById('malas-count');
+      const todayEl = document.getElementById('today-total');
+      const celebrationEl = document.getElementById('mala-celebration');
+      const resetModal = document.getElementById('reset-modal');
+
+      function renderMalaRing() {
+        const cx = 160;
+        const cy = 160;
+        const radius = 132;
+        let markup = '';
+
+        // Subtle connecting thread
+        markup += '<circle cx="160" cy="160" r="132" fill="none" stroke="#E2DFD5" stroke-width="1" opacity="0.7" />';
+
+        // 108 beads starting clockwise from just past 12 o'clock
+        for (let i = 1; i <= TOTAL_BEADS; i++) {
+          const angleDeg = -90 + (i * (360 / (TOTAL_BEADS + 1)));
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const x = cx + radius * Math.cos(angleRad);
+          const y = cy + radius * Math.sin(angleRad);
+
+          const isFilled = i <= currentCount;
+          const isCurrent = i === currentCount;
+
+          if (isCurrent) {
+            markup += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="6.2" fill="#F2B134" opacity="0.35" />`;
+            markup += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.0" fill="#E8731A" stroke="#FAF9F5" stroke-width="1.2" />`;
+          } else if (isFilled) {
+            markup += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.1" fill="#E8731A" />`;
+          } else {
+            markup += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.4" fill="#D9D5C9" />`;
+          }
+        }
+
+        // Sumeru (Guru bead) at top (12 o'clock)
+        const isMalaDone = currentCount === TOTAL_BEADS;
+        markup += `<circle cx="160" cy="${cy - radius}" r="7.5" fill="${isMalaDone ? '#F2B134' : '#A84B12'}" stroke="#FAF9F5" stroke-width="1.5" />`;
+        markup += `<circle cx="160" cy="${cy - radius - 10}" r="2.2" fill="${isMalaDone ? '#F2B134' : '#D97757'}" />`;
+
+        svg.innerHTML = markup;
+      }
+
+      function updateDisplay() {
+        countEl.textContent = String(currentCount);
+        malasEl.textContent = String(malasCompleted);
+        todayEl.innerHTML = `${todayTotal}<span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-body"> / ${dailyGoal}</span>`;
+        renderMalaRing();
+      }
+
+      function handleChantTap() {
+        if (currentCount >= TOTAL_BEADS) {
+          currentCount = 1;
+          celebrationEl.hidden = true;
+        } else {
+          currentCount += 1;
+        }
+        todayTotal += 1;
+
+        if (currentCount === TOTAL_BEADS) {
+          malasCompleted += 1;
+          celebrationEl.hidden = false;
+        }
+        updateDisplay();
+      }
+
+      document.getElementById('chant-center-btn').addEventListener('click', handleChantTap);
+      document.getElementById('chant-lower-btn').addEventListener('click', handleChantTap);
+
+      document.getElementById('btn-undo').addEventListener('click', function () {
+        if (currentCount > 0) {
+          currentCount -= 1;
+          if (todayTotal > 0) todayTotal -= 1;
+          celebrationEl.hidden = true;
+          updateDisplay();
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        resetModal.hidden = false;
+      });
+      document.getElementById('cancel-reset').addEventListener('click', function () {
+        resetModal.hidden = true;
+      });
+      document.getElementById('confirm-reset').addEventListener('click', function () {
+        currentCount = 0;
+        celebrationEl.hidden = true;
+        resetModal.hidden = true;
+        updateDisplay();
+      });
+
+      document.getElementById('dismiss-celebration').addEventListener('click', function () {
+        celebrationEl.hidden = true;
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', function () {
+        soundOn = !soundOn;
+        this.setAttribute('aria-pressed', String(soundOn));
+        document.getElementById('icon-sound').textContent = soundOn ? 'volume_up' : 'volume_off';
+        this.className = soundOn
+          ? 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-saffron-soft text-on-saffron-soft transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95'
+          : 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95';
+      });
+
+      document.getElementById('btn-vibrate').addEventListener('click', function () {
+        vibrateOn = !vibrateOn;
+        this.setAttribute('aria-pressed', String(vibrateOn));
+        document.getElementById('icon-vibrate').textContent = vibrateOn ? 'vibration' : 'mobile_off';
+        this.className = vibrateOn
+          ? 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-saffron-soft text-on-saffron-soft transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95'
+          : 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95';
+      });
+
+      updateDisplay();
+    })();
+  </script>
+
+
+</body></html>

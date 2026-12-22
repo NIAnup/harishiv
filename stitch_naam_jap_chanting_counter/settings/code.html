@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Naam Jap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A84B12',
+        'on-primary': '#FFFFFF',
+        'saffron': '#E8731A',
+        'on-saffron': '#141413',
+        'saffron-soft': '#FFEDE5',
+        'on-saffron-soft': '#522300',
+        'deep-saffron': '#A84B12',
+        'on-deep-saffron': '#FFFFFF',
+        'terracotta': '#D97757',
+        'on-terracotta': '#141413',
+        'terracotta-soft': '#FFEDE6',
+        'on-terracotta-soft': '#562000',
+        'marigold': '#F2B134',
+        'on-marigold': '#141413',
+        'marigold-soft': '#FFEED9',
+        'on-marigold-soft': '#422C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-surface': '#FAF9F5',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#E6E3D8',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5E5B54',
+        'light-outline': '#76726A',
+        'light-outline-variant': '#E2DFD5',
+        'dark-surface': '#1A1815',
+        'dark-surface-container': '#262320',
+        'dark-surface-container-high': '#322E2A',
+        'dark-on-surface': '#FAF9F5',
+        'dark-on-surface-variant': '#B8B3AA',
+        'dark-outline': '#848078',
+        'dark-outline-variant': '#36322D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'devanagari': ['"Noto Serif Devanagari"', 'sans-serif'],
+        'title': ['"Alegreya"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'bead-tap': '150ms',
+        'surface-enter': '280ms',
+        'glow-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'bead-tap': '0ms',
+        'surface-enter': '0ms',
+        'glow-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'bead-tap': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'glow-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-saffron-soft selection:text-on-saffron-soft">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col gap-gutter-lg px-page-margin pt-gutter-xl pb-[104px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+          Settings
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          Daily practice &amp; private backup
+        </p>
+      </div>
+      <!-- Subtle lotus line art badge -->
+      <div aria-hidden="true" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-deep-saffron dark:text-saffron">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4C10 7 9 10 12 14C15 10 14 7 12 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M12 14C8 12 5 10 4 6C7 7 10 9 12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M12 14C16 12 19 10 20 6C17 7 14 9 12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M6 17C8.5 18.5 15.5 18.5 18 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </header>
+
+    <!-- WhatsApp-Style Google Drive Backup Card -->
+    <section aria-labelledby="backup-heading">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-saffron-soft text-on-saffron-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_done</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="backup-heading" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+              Google Drive backup
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Your chanting data stays on your phone unless you turn on backup.
+            </p>
+          </div>
+        </header>
+
+        <!-- Last Backup Status -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last backup</span>
+            <span id="backup-time" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-md">Today, 6:15 AM</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Backup size</span>
+            <span id="backup-size" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">142 KB</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Google account</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">ananya.sharma@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- Back up now & Restore buttons -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="btn-backup-now" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-full bg-deep-saffron text-on-deep-saffron font-label text-label-md transition-opacity duration-bead-tap ease-bead-tap hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Back up now</span>
+          </button>
+          <button id="btn-restore" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-[0.98]">
+            <span data-design-text-token="label-md">Restore</span>
+          </button>
+        </div>
+
+        <!-- Auto-backup Frequency -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Auto-backup to Google Drive</span>
+          <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface" role="group" aria-label="Auto-backup frequency">
+            <button type="button" data-freq="Daily" aria-pressed="true" class="freq-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm">
+              <span data-design-text-token="label-sm">Daily</span>
+            </button>
+            <button type="button" data-freq="Weekly" class="freq-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Weekly</span>
+            </button>
+            <button type="button" data-freq="Monthly" class="freq-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Monthly</span>
+            </button>
+            <button type="button" data-freq="Off" class="freq-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Off</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Practice Section: Daily Goal & Reminders -->
+    <section aria-labelledby="practice-heading" class="flex flex-col gap-gutter-sm">
+      <h2 id="practice-heading" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-md">
+        Practice
+      </h2>
+
+      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Daily Goal Stepper -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Daily goal</span>
+            <span id="goal-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">540 chants · 5 malas</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="goal-minus" type="button" aria-label="Decrease daily goal by 1 mala" class="w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+            <button id="goal-plus" type="button" aria-label="Increase daily goal by 1 mala" class="w-12 h-12 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+
+        <!-- Morning Reminder Toggle -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-deep-saffron dark:text-saffron" aria-hidden="true">notifications_active</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Morning reminder</span>
+              <span id="reminder-time" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">Daily at 6:00 AM</span>
+            </div>
+          </div>
+          <button id="btn-reminder" type="button" role="switch" aria-checked="true" aria-label="Toggle morning reminder" class="relative inline-flex items-center w-14 h-8 rounded-full bg-saffron transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron">
+            <span id="reminder-knob" class="inline-block w-6 h-6 rounded-full bg-light-surface transform translate-x-7 transition-transform duration-bead-tap ease-bead-tap"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance & Language Section -->
+    <section aria-labelledby="preferences-heading" class="flex flex-col gap-gutter-sm">
+      <h2 id="preferences-heading" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-md">
+        Appearance &amp; Language
+      </h2>
+
+      <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Theme Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Theme</span>
+          <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface" role="group" aria-label="Color theme">
+            <button type="button" data-theme="light" aria-pressed="true" class="theme-btn min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-sm">
+              <span data-design-text-token="label-sm">Light</span>
+            </button>
+            <button type="button" data-theme="dark" class="theme-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Dark</span>
+            </button>
+            <button type="button" data-theme="system" class="theme-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">System</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-light-outline-variant dark:border-dark-outline-variant">
+
+        <!-- Language Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Language</span>
+          <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface" role="group" aria-label="App language">
+            <button type="button" data-lang="en" aria-pressed="true" class="lang-btn min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-sm">
+              <span data-design-text-token="label-sm">English</span>
+            </button>
+            <button type="button" data-lang="hi" class="lang-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">हिन्दी</span>
+            </button>
+            <button type="button" data-lang="sa" class="lang-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">संस्कृतम्</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Shared Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-4 gap-gutter-xs">
+      <a href="../jap/Jap.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Jap</span>
+      </a>
+      <a href="#mantras" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mantras</span>
+      </a>
+      <a href="../progress/Progress.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </a>
+      <a href="../settings/Settings.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-deep-saffron dark:text-saffron">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      let dailyMalas = 5;
+      let reminderOn = true;
+
+      const backupTimeEl = document.getElementById('backup-time');
+      const backupSizeEl = document.getElementById('backup-size');
+      document.getElementById('btn-backup-now').addEventListener('click', function () {
+        backupTimeEl.textContent = 'Just now';
+        backupSizeEl.textContent = '144 KB';
+      });
+
+      function bindPillGroup(selector, activeCls, inactiveCls, onPick) {
+        const btns = Array.from(document.querySelectorAll(selector));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-pressed', String(active));
+              b.className = active ? activeCls : inactiveCls;
+            });
+            if (onPick) onPick(btn);
+          });
+        });
+      }
+
+      bindPillGroup(
+        '.freq-btn',
+        'freq-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm',
+        'freq-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm'
+      );
+
+      bindPillGroup(
+        '.theme-btn',
+        'theme-btn min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-sm',
+        'theme-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm',
+        (btn) => {
+          const mode = btn.getAttribute('data-theme');
+          if (mode === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+        }
+      );
+
+      bindPillGroup(
+        '.lang-btn',
+        'lang-btn min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-sm',
+        'lang-btn min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm'
+      );
+
+      const goalSubtitle = document.getElementById('goal-subtitle');
+      function updateGoal() {
+        goalSubtitle.textContent = `${dailyMalas * 108} chants · ${dailyMalas} ${dailyMalas === 1 ? 'mala' : 'malas'}`;
+      }
+      document.getElementById('goal-minus').addEventListener('click', () => {
+        if (dailyMalas > 1) { dailyMalas -= 1; updateGoal(); }
+      });
+      document.getElementById('goal-plus').addEventListener('click', () => {
+        if (dailyMalas < 21) { dailyMalas += 1; updateGoal(); }
+      });
+
+      const reminderBtn = document.getElementById('btn-reminder');
+      const reminderKnob = document.getElementById('reminder-knob');
+      const reminderTime = document.getElementById('reminder-time');
+      reminderBtn.addEventListener('click', () => {
+        reminderOn = !reminderOn;
+        reminderBtn.setAttribute('aria-checked', String(reminderOn));
+        reminderBtn.className = reminderOn
+          ? 'relative inline-flex items-center w-14 h-8 rounded-full bg-saffron transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron'
+          : 'relative inline-flex items-center w-14 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron';
+        reminderKnob.className = reminderOn
+          ? 'inline-block w-6 h-6 rounded-full bg-light-surface transform translate-x-7 transition-transform duration-bead-tap ease-bead-tap'
+          : 'inline-block w-6 h-6 rounded-full bg-light-surface transform translate-x-1 transition-transform duration-bead-tap ease-bead-tap';
+        reminderTime.textContent = reminderOn ? 'Daily at 6:00 AM' : 'Reminders off';
+      });
+    })();
+  </script>
+
+
+</body></html>

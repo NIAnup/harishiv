@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantra Player — Naam Jap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A84B12',
+        'on-primary': '#FFFFFF',
+        'saffron': '#E8731A',
+        'on-saffron': '#141413',
+        'saffron-soft': '#FFEDE5',
+        'on-saffron-soft': '#522300',
+        'deep-saffron': '#A84B12',
+        'on-deep-saffron': '#FFFFFF',
+        'terracotta': '#D97757',
+        'on-terracotta': '#141413',
+        'terracotta-soft': '#FFEDE6',
+        'on-terracotta-soft': '#562000',
+        'marigold': '#F2B134',
+        'on-marigold': '#141413',
+        'marigold-soft': '#FFEED9',
+        'on-marigold-soft': '#422C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-surface': '#FAF9F5',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#E6E3D8',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5E5B54',
+        'light-outline': '#76726A',
+        'light-outline-variant': '#E2DFD5',
+        'dark-surface': '#1A1815',
+        'dark-surface-container': '#262320',
+        'dark-surface-container-high': '#322E2A',
+        'dark-on-surface': '#FAF9F5',
+        'dark-on-surface-variant': '#B8B3AA',
+        'dark-outline': '#848078',
+        'dark-outline-variant': '#36322D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'devanagari': ['"Noto Serif Devanagari"', 'sans-serif'],
+        'title': ['"Alegreya"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'bead-tap': '150ms',
+        'surface-enter': '280ms',
+        'glow-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'bead-tap': '0ms',
+        'surface-enter': '0ms',
+        'glow-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'bead-tap': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'glow-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunrise-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(232, 115, 26, 0.22) 0%, rgba(242, 177, 52, 0.10) 45%, rgba(250, 249, 245, 0) 72%);
+    }
+    .dark .sunrise-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(232, 115, 26, 0.24) 0%, rgba(242, 177, 52, 0.08) 45%, rgba(26, 24, 21, 0) 72%);
+    }
+    @keyframes mandalaBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .mandala-breathe {
+      animation: mandalaBreathe 4500ms ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mandala-breathe { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-saffron-soft selection:text-on-saffron-soft">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-xl relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Bar -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-sm">
+      <a href="../jap/Jap.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to mantras" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center text-center">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Now chanting</span>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Gayatri Mantra</span>
+      </div>
+
+      <div class="inline-flex items-center justify-center min-h-[36px] px-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+        <span id="repeat-progress" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14 / 108</span>
+      </div>
+    </header>
+
+    <!-- Slowly Glowing Mandala + Devanagari Mantra -->
+    <main class="relative z-10 flex flex-col items-center text-center gap-gutter-lg my-gutter-md">
+      <!-- Mandala Visual -->
+      <div class="relative w-[224px] h-[224px] flex items-center justify-center">
+        <div aria-hidden="true" class="sunrise-glow mandala-breathe absolute -inset-8 rounded-full pointer-events-none"></div>
+        <svg viewBox="0 0 240 240" fill="none" aria-hidden="true" class="mandala-breathe w-full h-full text-saffron">
+          <!-- Outer delicate rings -->
+          <circle cx="120" cy="120" r="108" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55"></circle>
+          <circle cx="120" cy="120" r="92" stroke="#D97757" stroke-width="1" opacity="0.55"></circle>
+          <!-- 8 Lotus Petals -->
+          <g stroke="currentColor" stroke-width="1.25" opacity="0.75">
+            <path d="M120 28 C134 54, 134 78, 120 96 C106 78, 106 54, 120 28 Z"></path>
+            <path d="M120 212 C134 186, 134 162, 120 144 C106 162, 106 186, 120 212 Z"></path>
+            <path d="M28 120 C54 106, 78 106, 96 120 C78 134, 54 134, 28 120 Z"></path>
+            <path d="M212 120 C186 106, 162 106, 144 120 C162 134, 186 134, 212 120 Z"></path>
+            <path d="M55 55 C80 65, 97 82, 103 103 C82 97, 65 80, 55 55 Z"></path>
+            <path d="M185 185 C160 175, 143 158, 137 137 C158 143, 175 160, 185 185 Z"></path>
+            <path d="M185 55 C175 80, 158 97, 137 103 C143 82, 160 65, 185 55 Z"></path>
+            <path d="M55 185 C65 160, 82 143, 103 137 C97 158, 80 175, 55 185 Z"></path>
+          </g>
+          <!-- Inner sacred geometry & bindu -->
+          <circle cx="120" cy="120" r="36" fill="#FFEDE5" fill-opacity="0.65" stroke="#A84B12" stroke-width="1.25"></circle>
+          <circle cx="120" cy="120" r="22" stroke="#E8731A" stroke-width="1" stroke-dasharray="2 3"></circle>
+          <circle cx="120" cy="120" r="6" fill="#F2B134"></circle>
+        </svg>
+      </div>
+
+      <!-- Devanagari Mantra, Transliteration, Meaning -->
+      <div class="flex flex-col items-center gap-gutter-sm px-gutter-xs">
+        <h1 class="font-devanagari text-devanagari-lg text-light-on-surface dark:text-dark-on-surface text-balance leading-relaxed" data-design-text-token="devanagari-lg">
+          ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं<br>भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+          Om Bhur Bhuvah Svah, Tat Savitur Varenyam, Bhargo Devasya Dhimahi, Dhiyo Yo Nah Prachodayat
+        </p>
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty max-w-prose pt-gutter-xs" data-design-text-token="body-md">
+          “We meditate upon the radiant light of the Divine Creator; may that light illuminate our minds.”
+        </p>
+      </div>
+    </main>
+
+    <!-- Playback Controls: Progress Bar, Play/Pause, Speed & Repeat -->
+    <section class="relative z-10 flex flex-col gap-gutter-lg">
+
+      <!-- Progress Bar -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="relative w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+          <div id="progress-fill" class="h-full w-2/5 rounded-full bg-saffron"></div>
+        </div>
+        <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="time-elapsed" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0:18</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0:42</span>
+        </div>
+      </div>
+
+      <!-- Primary Play/Pause & Skip Row -->
+      <div class="flex items-center justify-center gap-gutter-xl">
+        <button type="button" aria-label="Previous mantra" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_previous</span>
+        </button>
+
+        <button id="btn-play-pause" type="button" aria-label="Pause mantra" aria-pressed="true" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-deep-saffron text-on-deep-saffron shadow-[0_8px_24px_rgba(168,75,18,0.28)] transition-transform duration-bead-tap ease-bead-tap hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron active:scale-95">
+          <span id="icon-play-pause" class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+        </button>
+
+        <button type="button" aria-label="Next mantra" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_next</span>
+        </button>
+      </div>
+
+      <!-- Speed & Repeat 11 / 21 / 108 Controls -->
+      <div class="grid grid-cols-2 gap-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-md">
+        <!-- Speed Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">Speed</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="0.75" class="speed-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">0.75×</span>
+            </button>
+            <button type="button" data-speed="1" aria-pressed="true" class="speed-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1×</span>
+            </button>
+            <button type="button" data-speed="1.25" class="speed-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1.25×</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Repeat Selector: 11 / 21 / 108 -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">Repeat</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Repeat count">
+            <button type="button" data-repeat="11" class="repeat-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">11</span>
+            </button>
+            <button type="button" data-repeat="21" class="repeat-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">21</span>
+            </button>
+            <button type="button" data-repeat="108" aria-pressed="true" class="repeat-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">108</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      let isPlaying = true;
+      const playBtn = document.getElementById('btn-play-pause');
+      const playIcon = document.getElementById('icon-play-pause');
+      const repeatProgress = document.getElementById('repeat-progress');
+
+      playBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        playBtn.setAttribute('aria-pressed', String(isPlaying));
+        playBtn.setAttribute('aria-label', isPlaying ? 'Pause mantra' : 'Play mantra');
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+      });
+
+      const speedBtns = Array.from(document.querySelectorAll('.speed-btn'));
+      speedBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speedBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'speed-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm tabular-nums'
+              : 'speed-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums';
+          });
+        });
+      });
+
+      const repeatBtns = Array.from(document.querySelectorAll('.repeat-btn'));
+      repeatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-repeat');
+          repeatProgress.textContent = target === '11' ? '4 / 11' : target === '21' ? '7 / 21' : '14 / 108';
+          repeatBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'repeat-btn min-h-[40px] rounded-full bg-saffron text-on-saffron font-label text-label-sm tabular-nums'
+              : 'repeat-btn min-h-[40px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

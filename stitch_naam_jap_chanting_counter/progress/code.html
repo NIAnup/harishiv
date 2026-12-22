@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress — Naam Jap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A84B12',
+        'on-primary': '#FFFFFF',
+        'saffron': '#E8731A',
+        'on-saffron': '#141413',
+        'saffron-soft': '#FFEDE5',
+        'on-saffron-soft': '#522300',
+        'deep-saffron': '#A84B12',
+        'on-deep-saffron': '#FFFFFF',
+        'terracotta': '#D97757',
+        'on-terracotta': '#141413',
+        'terracotta-soft': '#FFEDE6',
+        'on-terracotta-soft': '#562000',
+        'marigold': '#F2B134',
+        'on-marigold': '#141413',
+        'marigold-soft': '#FFEED9',
+        'on-marigold-soft': '#422C00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-surface': '#FAF9F5',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#E6E3D8',
+        'light-on-surface': '#141413',
+        'light-on-surface-variant': '#5E5B54',
+        'light-outline': '#76726A',
+        'light-outline-variant': '#E2DFD5',
+        'dark-surface': '#1A1815',
+        'dark-surface-container': '#262320',
+        'dark-surface-container-high': '#322E2A',
+        'dark-on-surface': '#FAF9F5',
+        'dark-on-surface-variant': '#B8B3AA',
+        'dark-outline': '#848078',
+        'dark-outline-variant': '#36322D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'devanagari': ['"Noto Serif Devanagari"', 'sans-serif'],
+        'title': ['"Alegreya"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'bead-tap': '150ms',
+        'surface-enter': '280ms',
+        'glow-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'bead-tap': '0ms',
+        'surface-enter': '0ms',
+        'glow-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'bead-tap': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'glow-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-saffron-soft selection:text-on-saffron-soft">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col gap-gutter-lg px-page-margin pt-gutter-xl pb-[104px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+          Progress
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          Steady daily chanting counts &amp; malas
+        </p>
+      </div>
+      <!-- Subtle diya / lotus line art -->
+      <div aria-hidden="true" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-deep-saffron dark:text-saffron">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4C10.5 6.2 10.5 8.5 12 10C13.5 8.5 13.5 6.2 12 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M5 13C5 16.5 8.1 19 12 19C15.9 19 19 16.5 19 13H5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M8 19H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Segmented Tabs: Week / Month / Year -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col gap-gutter-lg">
+      <div role="tablist" aria-label="Timeframe" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+        <button role="tab" id="tab-week" aria-selected="true" aria-controls="panel-week" tabindex="0" class="min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron">
+          <span data-design-text-token="label-md">Week</span>
+        </button>
+        <button role="tab" id="tab-month" aria-selected="false" aria-controls="panel-month" tabindex="-1" class="min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-bead-tap ease-bead-tap hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron">
+          <span data-design-text-token="label-md">Month</span>
+        </button>
+        <button role="tab" id="tab-year" aria-selected="false" aria-controls="panel-year" tabindex="-1" class="min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-bead-tap ease-bead-tap hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron">
+          <span data-design-text-token="label-md">Year</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: WEEK (Bar Chart) -->
+      <div role="tabpanel" id="panel-week" aria-labelledby="tab-week" tabindex="0">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">This week</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">2,646 chants · 24 malas</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-marigold-soft text-on-marigold-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              Peak: 540
+            </span>
+          </header>
+
+          <!-- 7-Day Bar Chart (actual counts, no percentages) -->
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-[168px] pt-gutter-md" aria-label="Weekly chant counts bar chart">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">432</span>
+              <div class="w-full max-w-6 h-[96px] rounded-t-sm bg-saffron"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mon</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">324</span>
+              <div class="w-full max-w-6 h-[72px] rounded-t-sm bg-saffron"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">540</span>
+              <div class="w-full max-w-6 h-[120px] rounded-t-sm bg-marigold"></div>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Wed</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">216</span>
+              <div class="w-full max-w-6 h-[48px] rounded-t-sm bg-terracotta"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">432</span>
+              <div class="w-full max-w-6 h-[96px] rounded-t-sm bg-saffron"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">324</span>
+              <div class="w-full max-w-6 h-[72px] rounded-t-sm bg-saffron"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">378</span>
+              <div class="w-full max-w-6 h-[84px] rounded-t-sm bg-deep-saffron"></div>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Sun</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- PANEL 2: MONTH (Smooth Area Chart) -->
+      <div role="tabpanel" id="panel-month" aria-labelledby="tab-month" tabindex="0" hidden>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex items-baseline justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">December</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">9,828 chants · 91 malas</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-marigold-soft text-on-marigold-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              Best: 648
+            </span>
+          </header>
+
+          <!-- Smooth Area Chart SVG -->
+          <div class="w-full pt-gutter-xs">
+            <svg viewBox="0 0 310 140" class="w-full h-[140px]" role="img" aria-label="Monthly smooth area chart of daily chant counts">
+              <defs>
+                <linearGradient id="saffronAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E8731A" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#E8731A" stop-opacity="0.02"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Subtle count reference lines -->
+              <line x1="28" y1="24" x2="302" y2="24" stroke="#E2DFD5" stroke-width="1" stroke-dasharray="3 4"></line>
+              <line x1="28" y1="68" x2="302" y2="68" stroke="#E2DFD5" stroke-width="1" stroke-dasharray="3 4"></line>
+              <line x1="28" y1="112" x2="302" y2="112" stroke="#E2DFD5" stroke-width="1"></line>
+              <text x="0" y="28" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">648</text>
+              <text x="0" y="72" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">324</text>
+              <text x="12" y="116" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">0</text>
+
+              <!-- Smooth Area -->
+              <path d="M28 84 C55 72, 72 52, 95 62 C118 72, 132 32, 158 24 C182 18, 198 58, 222 54 C246 50, 272 38, 302 48 L302 112 L28 112 Z" fill="url(#saffronAreaGrad)"></path>
+              <!-- Smooth Line -->
+              <path d="M28 84 C55 72, 72 52, 95 62 C118 72, 132 32, 158 24 C182 18, 198 58, 222 54 C246 50, 272 38, 302 48" fill="none" stroke="#E8731A" stroke-width="2.5" stroke-linecap="round"></path>
+              <!-- Peak Dot -->
+              <circle cx="158" cy="24" r="5" fill="#F2B134" stroke="#FAF9F5" stroke-width="1.5"></circle>
+
+              <!-- X-axis dates -->
+              <text x="28" y="132" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">Dec 1</text>
+              <text x="142" y="132" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">Dec 14</text>
+              <text x="272" y="132" fill="#5E5B54" font-size="10" font-family="Lato, sans-serif">Dec 22</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- PANEL 3: YEAR (Calendar Heatmap) -->
+      <div role="tabpanel" id="panel-year" aria-labelledby="tab-year" tabindex="0" hidden>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex items-baseline justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">2026 practice</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">18,468 chants · 171 malas</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">112 active days</span>
+          </header>
+
+          <!-- Calendar Heatmap Grid (14 weeks x 7 days) -->
+          <div id="year-heatmap" class="grid grid-cols-14 gap-gutter-xs py-gutter-xs" style="grid-template-columns: repeat(14, minmax(0, 1fr));" aria-label="Yearly chanting calendar heatmap">
+            <!-- Populated cleanly via inline script -->
+          </div>
+
+          <!-- Count-based Heatmap Legend (no percentages) -->
+          <div class="flex items-center justify-between pt-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">0 chants</span>
+            <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+              <span class="w-3 h-3 rounded-[3px] bg-light-surface-container-high dark:bg-dark-surface-container-high"></span>
+              <span class="w-3 h-3 rounded-[3px] bg-terracotta/60"></span>
+              <span class="w-3 h-3 rounded-[3px] bg-saffron"></span>
+              <span class="w-3 h-3 rounded-[3px] bg-marigold"></span>
+            </div>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">540+ chants</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 4 Key Count Metrics (2x2 Grid, no percentages) -->
+    <section aria-label="All-time practice summary" class="grid grid-cols-2 gap-gutter-md">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Total chants</span>
+        <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">18,468</span>
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">All mantras</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Malas</span>
+        <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">171</span>
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">108 beads each</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Best day</span>
+        <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">648</span>
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">6 malas · Dec 14</span>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Longest streak</span>
+        <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">21 days</span>
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">Current: 14 days</span>
+      </article>
+    </section>
+
+    <!-- Link to Daily Log -->
+    <a href="#daily-log" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container px-gutter-xl py-gutter-lg transition-colors duration-bead-tap ease-bead-tap hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron">
+      <div>
+        <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Daily chanting log</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">View sessions by date or add offline chants</p>
+      </div>
+      <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+    </a>
+
+  </div>
+
+  <!-- Shared Bottom Navigation -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-4 gap-gutter-xs">
+      <a href="../jap/Jap.html" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Jap</span>
+      </a>
+      <a href="#mantras" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mantras</span>
+      </a>
+      <a href="../progress/Progress.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-deep-saffron dark:text-saffron">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </a>
+      <a href="#settings" class="min-h-[56px] flex flex-col items-center justify-center gap-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      // Tab switching for Week / Month / Year
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(selectedTab) {
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          tab.className = isSelected
+            ? 'min-h-[44px] rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-bead-tap ease-bead-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron'
+            : 'min-h-[44px] rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-bead-tap ease-bead-tap hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-saffron';
+        });
+
+        const targetPanelId = selectedTab.getAttribute('aria-controls');
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetPanelId;
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activateTab(tab));
+      });
+
+      // Populate deterministic 14x7 Calendar Heatmap
+      const heatmap = document.getElementById('year-heatmap');
+      const levels = [
+        'bg-light-surface-container-high dark:bg-dark-surface-container-high',
+        'bg-terracotta/60',
+        'bg-saffron',
+        'bg-marigold'
+      ];
+      // 98 days (14 weeks x 7 days) with realistic devotional rhythm
+      const pattern = [
+        0,1,2,2,1,2,3, 1,2,2,0,1,2,2,
+        2,2,3,2,1,2,2, 1,1,2,2,2,3,2,
+        0,1,1,2,2,2,1, 2,2,3,2,2,1,2,
+        2,1,2,2,3,2,2, 1,2,2,2,1,2,3,
+        2,2,1,2,2,2,1, 0,1,2,2,3,2,2,
+        2,2,2,1,2,3,2, 2,1,2,2,2,2,3,
+        2,3,2,2,1,2,2, 2,2,3,2,2,2,2
+      ];
+      heatmap.innerHTML = pattern.map((lvl) => {
+        return `<span class="aspect-square rounded-[4px] ${levels[lvl]}" aria-hidden="true"></span>`;
+      }).join('');
+    })();
+  </script>
+
+
+</body></html>
