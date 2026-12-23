@@ -59,6 +59,22 @@ class AppTypography {
     letterSpacing: 0,
   );
 
+  static const TextStyle devanagariTitle = TextStyle(
+    fontFamily: AppAssets.fontDevanagari,
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    height: 30 / 20,
+    letterSpacing: 0,
+  );
+
+  static const TextStyle devanagariMd = TextStyle(
+    fontFamily: AppAssets.fontDevanagari,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    height: 24 / 16,
+    letterSpacing: 0,
+  );
+
   static const TextStyle devanagariPlayer = TextStyle(
     fontFamily: AppAssets.fontDevanagari,
     fontSize: 24,

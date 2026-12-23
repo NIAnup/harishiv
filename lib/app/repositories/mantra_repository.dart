@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../core/constants/mantra_data.dart';
+import '../core/utils/devanagari_converter.dart';
 import '../models/mantra.dart';
 import '../services/local_audio_file_service.dart';
 import '../services/storage_service.dart';
@@ -64,7 +65,20 @@ class LocalMantraRepository implements MantraRepository {
             if (item is Map<String, dynamic>) {
               final mantra = Mantra.fromJson(item);
               if (mantra.id.isNotEmpty && mantra.devanagari.trim().isNotEmpty) {
-                _customMantras.add(mantra.copyWith(isCustom: true));
+                final hindiTitle = DevanagariConverter.toHindi(mantra.title);
+                final hindiText =
+                    DevanagariConverter.toHindi(mantra.devanagari);
+                final hindiPlayerText = mantra.playerDevanagari != null
+                    ? DevanagariConverter.toHindi(mantra.playerDevanagari!)
+                    : hindiText;
+                _customMantras.add(
+                  mantra.copyWith(
+                    title: hindiTitle,
+                    devanagari: hindiText,
+                    playerDevanagari: hindiPlayerText,
+                    isCustom: true,
+                  ),
+                );
               }
             }
           }
@@ -111,8 +125,8 @@ class LocalMantraRepository implements MantraRepository {
     String? audioFileName,
   }) async {
     final id = 'custom_${DateTime.now().microsecondsSinceEpoch}';
-    final cleanTitle = title.trim();
-    final cleanText = mantraText.trim();
+    final cleanTitle = DevanagariConverter.toHindi(title);
+    final cleanText = DevanagariConverter.toHindi(mantraText);
     final cleanTranslit = _nullIfEmpty(transliteration);
     final cleanMeaning = _nullIfEmpty(meaning);
 
@@ -164,8 +178,8 @@ class LocalMantraRepository implements MantraRepository {
       throw StateError('Custom mantra not found: $id');
     }
     final existing = _customMantras[index];
-    final cleanTitle = title.trim();
-    final cleanText = mantraText.trim();
+    final cleanTitle = DevanagariConverter.toHindi(title);
+    final cleanText = DevanagariConverter.toHindi(mantraText);
     final cleanTranslit = _nullIfEmpty(transliteration);
     final cleanMeaning = _nullIfEmpty(meaning);
 

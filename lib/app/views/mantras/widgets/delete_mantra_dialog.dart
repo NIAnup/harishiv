@@ -46,7 +46,7 @@ class DeleteMantraDialog extends StatelessWidget {
                 mantraTitle,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.titleMd.copyWith(
+                style: AppTypography.devanagariTitle.copyWith(
                   color: colors.activeAccentText,
                 ),
               ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:harishiva/app/core/utils/devanagari_converter.dart';
 import 'package:harishiva/app/models/mantra.dart';
 import 'package:harishiva/app/models/playback_state.dart';
 import 'package:harishiva/app/repositories/jap_repository.dart';
@@ -246,20 +247,38 @@ class _FakeAudioFiles implements LocalAudioFileService {
 }
 
 void main() {
+  test('DevanagariConverter converts English/Hinglish titles to Hindi offline',
+      () {
+    expect(DevanagariConverter.toHindi('Om Namah Shivaya'), 'ॐ नमः शिवाय');
+    expect(DevanagariConverter.toHindi('Vasudeva Mantra'), 'वासुदेव मंत्र');
+    expect(DevanagariConverter.toHindi('Morning Gayatri'), 'प्रातः गायत्री');
+    expect(DevanagariConverter.toHindi('ॐ शान्तिः'), 'ॐ शान्तिः');
+    expect(DevanagariConverter.toHindi('Shri Ram 108'), 'श्री राम 108');
+
+    // Phonetic fallback leaves zero Latin characters
+    final unknown = DevanagariConverter.toHindi('kamal bharat');
+    expect(DevanagariConverter.hasLatin(unknown), isFalse);
+    expect(DevanagariConverter.hasDevanagari(unknown), isTrue);
+  });
+
   test('LocalMantraRepository persists custom CRUD and selection offline',
       () async {
     final storage = _FakeStorage();
     final repo = LocalMantraRepository(storageService: storage);
     await repo.load();
 
-    // Add custom mantra
+    // Add custom mantra (both Latin title and mantra text converted to Hindi)
     final added = await repo.addCustomMantra(
       title: 'Vasudeva Mantra',
-      mantraText: 'ॐ नमो भगवते वासुदेवाय',
+      mantraText: 'Om Namah Shivaya\nShri Ram Jai Ram',
       transliteration: 'Om Namo Bhagavate Vasudevaya',
       meaning: 'I bow to Lord Vasudeva.',
     );
     expect(added.isCustom, isTrue);
+    expect(added.title, 'वासुदेव मंत्र');
+    expect(added.devanagari, 'ॐ नमः शिवाय\nश्री राम जय राम');
+    expect(DevanagariConverter.hasLatin(added.title), isFalse);
+    expect(DevanagariConverter.hasLatin(added.devanagari), isFalse);
     expect(added.containsDevanagari, isTrue);
     await repo.selectMantra(added.id);
 
@@ -272,10 +291,10 @@ void main() {
     // Edit custom mantra
     final updated = await reloaded.updateCustomMantra(
       id: added.id,
-      title: 'Vasudeva Updated',
+      title: 'वासुदेव नया मंत्र',
       mantraText: 'ॐ नमो भगवते वासुदेवाय नमः',
     );
-    expect(updated.title, 'Vasudeva Updated');
+    expect(updated.title, 'वासुदेव नया मंत्र');
     expect(updated.transliteration, isNull);
 
     // Deleting selected custom mantra falls back cleanly to default built-in
@@ -307,7 +326,7 @@ void main() {
       japRepo
           .getProgressSummary()
           .entries
-          .any((e) => e.mantraTitle == 'My Sankalpa'),
+          .any((e) => e.mantraTitle == custom.title),
       isTrue,
     );
   });
@@ -394,14 +413,14 @@ void main() {
     await tester.tap(find.text('Mantras'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.bySemanticsLabel('Play Morning Om'),
+      find.bySemanticsLabel('Play ${custom.title}'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
     expect(find.text('morning_om.mp3'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Play Morning Om'));
+    await tester.tap(find.bySemanticsLabel('Play ${custom.title}'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
 

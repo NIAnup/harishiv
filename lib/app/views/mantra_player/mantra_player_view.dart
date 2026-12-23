@@ -130,7 +130,10 @@ class _MantraPlayerBodyState extends State<_MantraPlayerBody>
                                           headerTitle,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: AppTypography.titleMd.copyWith(
+                                          style: (mantra.isCustom
+                                                  ? AppTypography.devanagariTitle
+                                                  : AppTypography.titleMd)
+                                              .copyWith(
                                             color: colors.onSurface,
                                           ),
                                         ),

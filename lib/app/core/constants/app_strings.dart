@@ -50,10 +50,11 @@ class AppStrings {
   static const String selectedForJap = 'Selected for Jap';
   static const String addCustomTitle = 'Add custom mantra';
   static const String editCustomTitle = 'Edit custom mantra';
-  static const String inputTitleLabel = 'Title';
-  static const String inputTitleHint = 'Vasudeva Mantra';
+  static const String inputTitleLabel = 'Title (Hindi)';
+  static const String inputTitleHint = 'वासुदेव मंत्र';
+  static const String inputTitleHindiNote = 'Always saved in Hindi (Devanagari): ';
   static const String inputTitleRequired = 'Please enter a title';
-  static const String inputMantraTextLabel = 'Mantra text';
+  static const String inputMantraTextLabel = 'Mantra text (Hindi)';
   static const String inputDevanagariLabel = 'Devanagari or title';
   static const String inputDevanagariHint = 'ॐ नमो भगवते वासुदेवाय';
   static const String inputMantraRequired = 'Please enter the mantra text';

@@ -101,6 +101,7 @@ class _JapViewState extends State<JapView> {
                                 _JapHeader(
                                   devanagari: mantra.devanagari,
                                   title: mantra.title,
+                                  isCustom: mantra.isCustom,
                                 ),
 
                                 if (state.showCelebration) ...[
@@ -309,10 +310,12 @@ class _JapHeader extends StatelessWidget {
   const _JapHeader({
     required this.devanagari,
     required this.title,
+    required this.isCustom,
   });
 
   final String devanagari;
   final String title;
+  final bool isCustom;
 
   @override
   Widget build(BuildContext context) {
@@ -361,9 +364,8 @@ class _JapHeader extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: AppTypography.bodyMd.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
+            style: (isCustom ? AppTypography.devanagariMd : AppTypography.bodyMd)
+                .copyWith(color: colors.onSurfaceVariant),
           ),
         ],
       ],

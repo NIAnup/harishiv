@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/devanagari_converter.dart';
 import '../../../models/mantra.dart';
 import '../../../services/local_audio_file_service.dart';
 import '../../../widgets/app_pill_button.dart';
@@ -46,6 +47,8 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
   bool _removeExistingAudio = false;
   bool _pickingAudio = false;
   String? _audioError;
+  String _hindiTitlePreview = '';
+  String _hindiTextPreview = '';
 
   bool get _isEditing => widget.existingMantra != null;
 
@@ -53,10 +56,15 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
   void initState() {
     super.initState();
     final existing = widget.existingMantra;
-    _titleController = TextEditingController(text: existing?.title ?? '');
+    final initialTitle = existing?.title ?? '';
+    _titleController = TextEditingController(text: initialTitle);
+    _titleController.addListener(_updateTitlePreview);
+    _updateTitlePreview();
     _textController = TextEditingController(
       text: existing?.displayPlayerDevanagari ?? '',
     );
+    _textController.addListener(_updateTextPreview);
+    _updateTextPreview();
     _translitController = TextEditingController(
       text: existing?.transliteration ?? '',
     );
@@ -68,8 +76,30 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
     }
   }
 
+  void _updateTitlePreview() {
+    final raw = _titleController.text;
+    final next = DevanagariConverter.hasLatin(raw)
+        ? DevanagariConverter.toHindi(raw)
+        : '';
+    if (next != _hindiTitlePreview && mounted) {
+      setState(() => _hindiTitlePreview = next);
+    }
+  }
+
+  void _updateTextPreview() {
+    final raw = _textController.text;
+    final next = DevanagariConverter.hasLatin(raw)
+        ? DevanagariConverter.toHindi(raw)
+        : '';
+    if (next != _hindiTextPreview && mounted) {
+      setState(() => _hindiTextPreview = next);
+    }
+  }
+
   @override
   void dispose() {
+    _titleController.removeListener(_updateTitlePreview);
+    _textController.removeListener(_updateTextPreview);
     _titleController.dispose();
     _textController.dispose();
     _translitController.dispose();
@@ -115,9 +145,13 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
 
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    final hindiTitle = DevanagariConverter.toHindi(_titleController.text);
+    final hindiText = DevanagariConverter.toHindi(_textController.text);
+    _titleController.text = hindiTitle;
+    _textController.text = hindiText;
     widget.onSave(
-      title: _titleController.text.trim(),
-      mantraText: _textController.text.trim(),
+      title: hindiTitle,
+      mantraText: hindiText,
       transliteration: _translitController.text.trim(),
       meaning: _meaningController.text.trim(),
       sourceAudioPath: _pickedPath,
@@ -161,17 +195,55 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
                 TextFormField(
                   controller: _titleController,
                   textInputAction: TextInputAction.next,
-                  style: AppTypography.bodyMd.copyWith(color: colors.onSurface),
-                  decoration: const InputDecoration(
+                  style: AppTypography.devanagariMd.copyWith(
+                    color: colors.onSurface,
+                  ),
+                  decoration: InputDecoration(
                     hintText: AppStrings.inputTitleHint,
+                    hintStyle: AppTypography.devanagariMd.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
+                    if (value == null ||
+                        DevanagariConverter.toHindi(value).isEmpty) {
                       return AppStrings.inputTitleRequired;
                     }
                     return null;
                   },
                 ),
+                if (_hindiTitlePreview.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.gutterXs),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.gutterMd,
+                      vertical: AppSpacing.gutterXs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.isDark
+                          ? colors.surface
+                          : colors.surfaceContainer,
+                      borderRadius: AppRadius.brSm,
+                    ),
+                    child: RichText(
+                      text: TextSpan(
+                        style: AppTypography.labelSm.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                        children: [
+                          const TextSpan(text: AppStrings.inputTitleHindiNote),
+                          TextSpan(
+                            text: _hindiTitlePreview,
+                            style: AppTypography.devanagariMd.copyWith(
+                              color: colors.activeAccentText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.gutterMd),
                 _FieldLabel(AppStrings.inputMantraTextLabel),
                 const SizedBox(height: AppSpacing.gutterXs),
@@ -187,12 +259,45 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
                     hintText: AppStrings.inputDevanagariHint,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
+                    if (value == null ||
+                        DevanagariConverter.toHindi(value).isEmpty) {
                       return AppStrings.inputMantraRequired;
                     }
                     return null;
                   },
                 ),
+                if (_hindiTextPreview.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.gutterXs),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.gutterMd,
+                      vertical: AppSpacing.gutterXs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.isDark
+                          ? colors.surface
+                          : colors.surfaceContainer,
+                      borderRadius: AppRadius.brSm,
+                    ),
+                    child: RichText(
+                      text: TextSpan(
+                        style: AppTypography.labelSm.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                        children: [
+                          const TextSpan(text: AppStrings.inputTitleHindiNote),
+                          TextSpan(
+                            text: _hindiTextPreview,
+                            style: AppTypography.devanagariMd.copyWith(
+                              color: colors.activeAccentText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.gutterMd),
                 _FieldLabel(AppStrings.inputTranslitLabel),
                 const SizedBox(height: AppSpacing.gutterXs),

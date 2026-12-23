@@ -71,9 +71,10 @@ class MantraCard extends StatelessWidget {
                               const SizedBox(height: AppSpacing.gutterXs),
                               Text(
                                 mantra.title,
-                                style: AppTypography.titleMd.copyWith(
-                                  color: colors.onSurface,
-                                ),
+                                style: (mantra.isCustom
+                                        ? AppTypography.devanagariTitle
+                                        : AppTypography.titleMd)
+                                    .copyWith(color: colors.onSurface),
                               ),
                             ],
                           ],
