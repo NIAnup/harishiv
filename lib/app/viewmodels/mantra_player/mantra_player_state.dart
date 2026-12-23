@@ -1,62 +1,50 @@
 import 'package:equatable/equatable.dart';
 
 import '../../models/mantra.dart';
+import '../../models/playback_state.dart';
 
 class MantraPlayerState extends Equatable {
   const MantraPlayerState({
     required this.mantras,
     required this.currentIndex,
-    this.isPlaying = true,
-    this.elapsedSeconds = 18,
-    this.speed = 1.0,
-    this.repeatTarget = 108,
-    this.repeatCompleted = 14,
+    this.snapshot = const PlaybackSnapshot(),
   });
 
   final List<Mantra> mantras;
   final int currentIndex;
-  final bool isPlaying;
-  final int elapsedSeconds;
-  final double speed;
-  final int repeatTarget;
-  final int repeatCompleted;
+  final PlaybackSnapshot snapshot;
 
   Mantra get currentMantra => mantras[currentIndex];
-  int get durationSeconds => currentMantra.durationSeconds;
+  bool get isPlaying => snapshot.isPlaying;
+  bool get isPaused => snapshot.isPaused;
+  bool get isLoading => snapshot.isLoading;
+  bool get isSpeech => snapshot.isSpeech;
+  bool get hasRealDuration => snapshot.hasRealDuration;
+  bool get isCompleted => snapshot.status == PlaybackStatus.completed;
+  double get progressFraction => snapshot.progressFraction;
+  Duration get position => snapshot.position;
+  Duration get duration => snapshot.duration;
+  double get speed => snapshot.speed;
+  int get repeatTarget => snapshot.repeatTarget;
+  int get currentRepeat => snapshot.currentRepeat;
+  String? get voiceLabel => snapshot.voiceLabel;
+  PlaybackError? get error => snapshot.error;
+  String? get interruptionNotice => snapshot.interruptionNotice;
 
-  double get progressFraction {
-    if (durationSeconds <= 0) return 0;
-    return (elapsedSeconds / durationSeconds).clamp(0.0, 1.0);
-  }
+  String get repeatProgressLabel => '$currentRepeat of $repeatTarget';
 
   MantraPlayerState copyWith({
     List<Mantra>? mantras,
     int? currentIndex,
-    bool? isPlaying,
-    int? elapsedSeconds,
-    double? speed,
-    int? repeatTarget,
-    int? repeatCompleted,
+    PlaybackSnapshot? snapshot,
   }) {
     return MantraPlayerState(
       mantras: mantras ?? this.mantras,
       currentIndex: currentIndex ?? this.currentIndex,
-      isPlaying: isPlaying ?? this.isPlaying,
-      elapsedSeconds: elapsedSeconds ?? this.elapsedSeconds,
-      speed: speed ?? this.speed,
-      repeatTarget: repeatTarget ?? this.repeatTarget,
-      repeatCompleted: repeatCompleted ?? this.repeatCompleted,
+      snapshot: snapshot ?? this.snapshot,
     );
   }
 
   @override
-  List<Object?> get props => [
-        mantras,
-        currentIndex,
-        isPlaying,
-        elapsedSeconds,
-        speed,
-        repeatTarget,
-        repeatCompleted,
-      ];
+  List<Object?> get props => [mantras, currentIndex, snapshot];
 }

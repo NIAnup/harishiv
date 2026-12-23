@@ -7,12 +7,14 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../models/mantra.dart';
+import '../../repositories/mantra_playback_repository.dart';
 import '../../repositories/mantra_repository.dart';
 import '../../viewmodels/mantra_player/mantra_player_bloc.dart';
 import '../../viewmodels/mantra_player/mantra_player_event.dart';
 import '../../viewmodels/mantra_player/mantra_player_state.dart';
 import '../../widgets/app_icon_button.dart';
 import 'widgets/breathing_mandala.dart';
+import 'widgets/playback_status_banner.dart';
 import 'widgets/player_progress_bar.dart';
 import 'widgets/player_transport_row.dart';
 import 'widgets/speed_repeat_panel.dart';
@@ -21,24 +23,53 @@ class MantraPlayerView extends StatelessWidget {
   const MantraPlayerView({
     super.key,
     this.initialMantra,
+    this.autoPlay = true,
   });
 
   final Mantra? initialMantra;
+  final bool autoPlay;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => MantraPlayerBloc(
         mantraRepository: context.read<MantraRepository>(),
+        playbackRepository: context.read<MantraPlaybackRepository>(),
         initialMantra: initialMantra,
-      ),
+      )..add(MantraPlayerStarted(autoPlay: autoPlay)),
       child: const _MantraPlayerBody(),
     );
   }
 }
 
-class _MantraPlayerBody extends StatelessWidget {
+class _MantraPlayerBody extends StatefulWidget {
   const _MantraPlayerBody();
+
+  @override
+  State<_MantraPlayerBody> createState() => _MantraPlayerBodyState();
+}
+
+class _MantraPlayerBodyState extends State<_MantraPlayerBody>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      context.read<MantraPlayerBloc>().add(const MantraPlayerAppBackgrounded());
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,8 +92,7 @@ class _MantraPlayerBody extends StatelessWidget {
               builder: (context, state) {
                 final mantra = state.currentMantra;
                 final bloc = context.read<MantraPlayerBloc>();
-                final headerTitle =
-                    mantra.title.isNotEmpty ? mantra.title : mantra.devanagari;
+                final headerTitle = mantra.displayTitle;
 
                 return LayoutBuilder(
                   builder: (context, constraints) {
@@ -117,13 +147,17 @@ class _MantraPlayerBody extends StatelessWidget {
                                     ),
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: colors.surfaceContainer,
+                                      color: state.isCompleted
+                                          ? colors.marigoldSoft
+                                          : colors.surfaceContainer,
                                       borderRadius: AppRadius.brFull,
                                     ),
                                     child: Text(
-                                      '${state.repeatCompleted} / ${state.repeatTarget}',
+                                      state.repeatProgressLabel,
                                       style: AppTypography.labelSm.copyWith(
-                                        color: colors.onSurface,
+                                        color: state.isCompleted
+                                            ? colors.onMarigoldSoft
+                                            : colors.onSurface,
                                         fontFeatures:
                                             AppTypography.tabularFigures,
                                       ),
@@ -189,17 +223,40 @@ class _MantraPlayerBody extends StatelessWidget {
 
                               const SizedBox(height: AppSpacing.gutterLg),
 
-                              // Playback controls
+                              // Error / Interruption feedback + Playback controls
                               Column(
                                 children: [
+                                  if (state.error != null ||
+                                      state.interruptionNotice != null) ...[
+                                    PlaybackStatusBanner(
+                                      error: state.error,
+                                      interruptionNotice:
+                                          state.interruptionNotice,
+                                      onFallbackToSpeech: () => bloc.add(
+                                        const MantraPlayerFallbackSpeechRequested(),
+                                      ),
+                                      onRetry: () => bloc.add(
+                                        const MantraPlayerRetryRequested(),
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.gutterMd),
+                                  ],
                                   PlayerProgressBar(
-                                    progressFraction: state.progressFraction,
-                                    elapsedSeconds: state.elapsedSeconds,
-                                    durationSeconds: state.durationSeconds,
+                                    isSpeech: state.isSpeech,
+                                    hasRealDuration: state.hasRealDuration,
+                                    isCompleted: state.isCompleted,
+                                    position: state.position,
+                                    duration: state.duration,
+                                    voiceLabel: state.voiceLabel,
+                                    onSeek: (pos) => bloc.add(
+                                      MantraPlayerSeekRequested(pos),
+                                    ),
                                   ),
                                   const SizedBox(height: AppSpacing.gutterLg),
                                   PlayerTransportRow(
                                     isPlaying: state.isPlaying,
+                                    isPaused: state.isPaused,
+                                    isLoading: state.isLoading,
                                     onPrevious: () => bloc.add(
                                       const MantraPlayerPreviousRequested(),
                                     ),

@@ -40,17 +40,46 @@ class AppStrings {
   // Mantras screen
   static const String mantrasTitle = 'Mantras';
   static const String mantrasSubtitle = 'Choose a sacred chant for your daily jap';
+  static const String builtInMantrasSection = 'Sacred mantras';
+  static const String myMantrasSection = 'My mantras';
+  static const String emptyCustomMantras =
+      'Add a personal mantra or sankalpa to chant offline anytime.';
+  static const String addFirstMantra = 'Add custom mantra';
   static const String customButton = 'Custom';
   static const String useForJap = 'Use for Jap';
   static const String selectedForJap = 'Selected for Jap';
   static const String addCustomTitle = 'Add custom mantra';
+  static const String editCustomTitle = 'Edit custom mantra';
+  static const String inputTitleLabel = 'Title';
+  static const String inputTitleHint = 'Vasudeva Mantra';
+  static const String inputTitleRequired = 'Please enter a title';
+  static const String inputMantraTextLabel = 'Mantra text';
   static const String inputDevanagariLabel = 'Devanagari or title';
   static const String inputDevanagariHint = 'ॐ नमो भगवते वासुदेवाय';
-  static const String inputMeaningLabel = 'Short note or meaning';
+  static const String inputMantraRequired = 'Please enter the mantra text';
+  static const String inputTranslitLabel = 'Transliteration (optional)';
+  static const String inputTranslitHint = 'Om Namo Bhagavate Vasudevaya';
+  static const String inputMeaningLabel = 'Meaning or note (optional)';
   static const String inputMeaningHint = 'Personal morning sankalpa';
+  static const String inputAudioLabel = 'Audio file (optional)';
+  static const String inputAudioHint =
+      'Saved offline on this device. Plays instead of Read aloud.';
+  static const String chooseAudioFile = 'Choose audio file';
+  static const String changeAudio = 'Change';
+  static const String removeAudio = 'Remove';
+  static const String audioPickError =
+      'Could not load the selected audio file. Please try another file.';
+  static const String audioSavedBadge = 'Audio saved';
   static const String defaultCustomMeaning = 'Personal mantra for daily chanting.';
   static const String cancel = 'Cancel';
   static const String saveMantra = 'Save mantra';
+  static const String saveChanges = 'Save changes';
+  static const String deleteMantraTitle = 'Delete this mantra?';
+  static const String deleteMantraBody =
+      'This removes the mantra from My mantras. Past chanting logs remain safely saved.';
+  static const String deleteAction = 'Delete';
+  static const String a11yEditMantra = 'Edit custom mantra';
+  static const String a11yDeleteMantra = 'Delete custom mantra';
 
   // Mantra Player screen
   static const String nowChanting = 'Now chanting';
@@ -61,6 +90,35 @@ class AppStrings {
   static const String a11yNextMantra = 'Next mantra';
   static const String a11yPlayMantra = 'Play mantra';
   static const String a11yPauseMantra = 'Pause mantra';
+  static const String a11yResumeMantra = 'Resume mantra';
+  static const String a11yStopMantra = 'Stop mantra';
+  static const String voiceHindiLabel = 'Hindi voice';
+  static const String voiceEnglishLabel = 'English voice';
+  static const String speakingAloudLabel = 'Reading aloud';
+  static const String readAloudButton = 'Read aloud';
+  static const String retryButton = 'Try again';
+  static const String playbackCompleteLabel = 'Repetition complete';
+  static const String pausedForInterruption =
+      'Paused for an audio interruption. Tap play to resume.';
+  static const String pausedHeadphonesUnplugged =
+      'Paused because headphones were unplugged.';
+  static const String pausedInBackground =
+      'Paused while the app was in the background.';
+  static const String errorMissingAudioTitle = 'Audio file not added yet';
+  static const String errorMissingHindiVoiceTitle =
+      'Hindi voice not installed';
+  static const String errorMissingHindiVoiceMessage =
+      'Install a Hindi (hi-IN) voice to read Devanagari mantras aloud. On Android: Settings → Accessibility → Text-to-speech → Install voice data → Hindi. On iOS: Settings → Accessibility → Spoken Content → Voices → Hindi.';
+  static const String errorMissingEnglishVoiceTitle =
+      'Device voice unavailable';
+  static const String errorMissingEnglishVoiceMessage =
+      'Check your device Text-to-speech settings and install an English voice, then try again.';
+  static const String errorPlaybackTitle = 'Unable to play audio';
+  static const String errorPlaybackMessage =
+      'The audio file could not be played. You can listen with your device voice instead.';
+  static const String errorSpeechFailedTitle = 'Speech paused';
+  static const String errorSpeechFailedMessage =
+      'Your device speech engine could not read this mantra right now. Please try again.';
 
   // Progress screen
   static const String progressTitle = 'Progress';

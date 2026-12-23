@@ -1,10 +1,15 @@
 import '../../models/mantra.dart';
 
 /// Seed mantra catalog matching the Stitch screens.
+///
+/// Built-in mantras check their optional `audioAssetPath` first; if the file
+/// is not bundled in `assets/audio/` yet, the player explains clearly and
+/// offers device speech playback as an explicit fallback.
 class MantraData {
   MantraData._();
 
   static const int beadsPerMala = 108;
+  static const String defaultMantraId = 'shiva';
 
   static const List<Mantra> initialMantras = [
     Mantra(
@@ -17,6 +22,7 @@ class MantraData {
           'The primordial sound of stillness, clarity, and universal awareness.',
       meaning:
           '“The sacred primordial vibration resting at the heart of stillness and awareness.”',
+      audioAssetPath: 'assets/audio/om.mp3',
       durationSeconds: 18,
       artType: MantraArtType.mandalaCross,
     ),
@@ -30,6 +36,7 @@ class MantraData {
           'Panchakshari mantra bowing to the peaceful, auspicious inner Self.',
       meaning:
           '“I bow with humility to Shiva, the peaceful and auspicious consciousness within.”',
+      audioAssetPath: 'assets/audio/om_namah_shivaya.mp3',
       durationSeconds: 26,
       artType: MantraArtType.lotus,
     ),
@@ -45,6 +52,7 @@ class MantraData {
           'Joyful devotional chant invoking love, grace, and remembrance.',
       meaning:
           '“O Lord, O Divine Grace, please engage my heart in loving remembrance and peace.”',
+      audioAssetPath: 'assets/audio/hare_krishna.mp3',
       durationSeconds: 36,
       artType: MantraArtType.sunrise,
     ),
@@ -60,6 +68,7 @@ class MantraData {
           'Vedic dawn prayer for wisdom and luminous clarity of mind.',
       meaning:
           '“We meditate upon the radiant light of the Divine Creator; may that light illuminate our minds.”',
+      audioAssetPath: 'assets/audio/gayatri.mp3',
       durationSeconds: 42,
       artType: MantraArtType.diya,
     ),
@@ -73,6 +82,7 @@ class MantraData {
           'Gentle, rhythmic Ram Naam chant for steadiness and devotion.',
       meaning:
           '“Victory and reverence to Shri Ram, the embodiment of steadiness, dharma, and grace.”',
+      audioAssetPath: 'assets/audio/shri_ram.mp3',
       durationSeconds: 30,
       artType: MantraArtType.mandalaConcentric,
     ),

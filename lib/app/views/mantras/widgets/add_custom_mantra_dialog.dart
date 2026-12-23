@@ -5,16 +5,30 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../models/mantra.dart';
+import '../../../services/local_audio_file_service.dart';
 import '../../../widgets/app_pill_button.dart';
 
-/// Modal dialog allowing the user to add a custom mantra for daily jap.
+/// Modal dialog for creating or editing a custom mantra with optional local audio.
 class AddCustomMantraDialog extends StatefulWidget {
   const AddCustomMantraDialog({
     super.key,
+    this.existingMantra,
+    required this.onPickAudio,
     required this.onSave,
   });
 
-  final void Function(String devanagariOrTitle, String note) onSave;
+  final Mantra? existingMantra;
+  final Future<PickedAudioFile?> Function() onPickAudio;
+  final void Function({
+    required String title,
+    required String mantraText,
+    String? transliteration,
+    String? meaning,
+    String? sourceAudioPath,
+    String? audioFileName,
+    bool removeAudio,
+  }) onSave;
 
   @override
   State<AddCustomMantraDialog> createState() => _AddCustomMantraDialogState();
@@ -22,21 +36,93 @@ class AddCustomMantraDialog extends StatefulWidget {
 
 class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
   final _formKey = GlobalKey<FormState>();
-  final _titleController = TextEditingController();
-  final _noteController = TextEditingController();
+  late final TextEditingController _titleController;
+  late final TextEditingController _textController;
+  late final TextEditingController _translitController;
+  late final TextEditingController _meaningController;
+
+  String? _pickedPath;
+  String? _displayAudioName;
+  bool _removeExistingAudio = false;
+  bool _pickingAudio = false;
+  String? _audioError;
+
+  bool get _isEditing => widget.existingMantra != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existingMantra;
+    _titleController = TextEditingController(text: existing?.title ?? '');
+    _textController = TextEditingController(
+      text: existing?.displayPlayerDevanagari ?? '',
+    );
+    _translitController = TextEditingController(
+      text: existing?.transliteration ?? '',
+    );
+    _meaningController = TextEditingController(
+      text: existing?.meaning ?? '',
+    );
+    if (existing != null && existing.hasLocalAudio) {
+      _displayAudioName = existing.localAudioName ?? AppStrings.audioSavedBadge;
+    }
+  }
 
   @override
   void dispose() {
     _titleController.dispose();
-    _noteController.dispose();
+    _textController.dispose();
+    _translitController.dispose();
+    _meaningController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickAudio() async {
+    setState(() {
+      _pickingAudio = true;
+      _audioError = null;
+    });
+    try {
+      final picked = await widget.onPickAudio();
+      if (!mounted) return;
+      if (picked != null) {
+        setState(() {
+          _pickedPath = picked.path;
+          _displayAudioName = picked.name;
+          _removeExistingAudio = false;
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _audioError = AppStrings.audioPickError;
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _pickingAudio = false);
+      }
+    }
+  }
+
+  void _clearAudio() {
+    setState(() {
+      _pickedPath = null;
+      _displayAudioName = null;
+      _removeExistingAudio = true;
+      _audioError = null;
+    });
   }
 
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     widget.onSave(
-      _titleController.text.trim(),
-      _noteController.text.trim(),
+      title: _titleController.text.trim(),
+      mantraText: _textController.text.trim(),
+      transliteration: _translitController.text.trim(),
+      meaning: _meaningController.text.trim(),
+      sourceAudioPath: _pickedPath,
+      audioFileName: _pickedPath != null ? _displayAudioName : null,
+      removeAudio: _removeExistingAudio,
     );
     Navigator.of(context).pop();
   }
@@ -47,11 +133,12 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
     return Dialog(
       backgroundColor: colors.isDark ? colors.surfaceContainer : colors.surface,
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.brLg),
-      insetPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageMargin),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageMargin,
+        vertical: AppSpacing.gutterXl,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AppSpacing.modalMaxWidth,
-        ),
+        constraints: const BoxConstraints(maxWidth: AppSpacing.modalMaxWidth),
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.gutterXl),
           child: Form(
@@ -61,21 +148,37 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  AppStrings.addCustomTitle,
+                  _isEditing
+                      ? AppStrings.editCustomTitle
+                      : AppStrings.addCustomTitle,
                   style: AppTypography.headlineMd.copyWith(
                     color: colors.onSurface,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.gutterMd),
-                Text(
-                  AppStrings.inputDevanagariLabel,
-                  style: AppTypography.labelSm.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
+                _FieldLabel(AppStrings.inputTitleLabel),
                 const SizedBox(height: AppSpacing.gutterXs),
                 TextFormField(
                   controller: _titleController,
+                  textInputAction: TextInputAction.next,
+                  style: AppTypography.bodyMd.copyWith(color: colors.onSurface),
+                  decoration: const InputDecoration(
+                    hintText: AppStrings.inputTitleHint,
+                  ),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return AppStrings.inputTitleRequired;
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: AppSpacing.gutterMd),
+                _FieldLabel(AppStrings.inputMantraTextLabel),
+                const SizedBox(height: AppSpacing.gutterXs),
+                TextFormField(
+                  controller: _textController,
+                  minLines: 2,
+                  maxLines: 5,
                   style: AppTypography.bodyLg.copyWith(
                     fontFamily: AppTypography.devanagariLg.fontFamily,
                     color: colors.onSurface,
@@ -85,26 +188,115 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter a mantra';
+                      return AppStrings.inputMantraRequired;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: AppSpacing.gutterMd),
-                Text(
-                  AppStrings.inputMeaningLabel,
-                  style: AppTypography.labelSm.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
+                _FieldLabel(AppStrings.inputTranslitLabel),
                 const SizedBox(height: AppSpacing.gutterXs),
                 TextFormField(
-                  controller: _noteController,
-                  style: AppTypography.bodyMd.copyWith(
-                    color: colors.onSurface,
+                  controller: _translitController,
+                  minLines: 1,
+                  maxLines: 3,
+                  style: AppTypography.bodyMd.copyWith(color: colors.onSurface),
+                  decoration: const InputDecoration(
+                    hintText: AppStrings.inputTranslitHint,
                   ),
+                ),
+                const SizedBox(height: AppSpacing.gutterMd),
+                _FieldLabel(AppStrings.inputMeaningLabel),
+                const SizedBox(height: AppSpacing.gutterXs),
+                TextFormField(
+                  controller: _meaningController,
+                  minLines: 1,
+                  maxLines: 3,
+                  style: AppTypography.bodyMd.copyWith(color: colors.onSurface),
                   decoration: const InputDecoration(
                     hintText: AppStrings.inputMeaningHint,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.gutterMd),
+                _FieldLabel(AppStrings.inputAudioLabel),
+                const SizedBox(height: AppSpacing.gutterXs),
+                if (_displayAudioName == null)
+                  AppPillButton(
+                    label: _pickingAudio
+                        ? 'Opening...'
+                        : AppStrings.chooseAudioFile,
+                    icon: Icons.upload_file_outlined,
+                    variant: AppPillVariant.secondary,
+                    horizontalPadding: AppSpacing.gutterLg,
+                    expand: true,
+                    onPressed: _pickingAudio ? () {} : _pickAudio,
+                  )
+                else
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(AppSpacing.gutterMd),
+                    decoration: BoxDecoration(
+                      color: colors.isDark
+                          ? colors.surface
+                          : colors.surfaceContainer,
+                      borderRadius: AppRadius.brMd,
+                      border: Border.all(
+                        color: colors.outlineVariant,
+                        width: AppSpacing.borderThin,
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.music_note_rounded,
+                              size: AppSpacing.iconMd,
+                              color: colors.activeAccentText,
+                            ),
+                            const SizedBox(width: AppSpacing.gutterSm),
+                            Expanded(
+                              child: Text(
+                                _displayAudioName!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.labelMd.copyWith(
+                                  color: colors.onSurface,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.gutterSm),
+                        Wrap(
+                          spacing: AppSpacing.gutterSm,
+                          runSpacing: AppSpacing.gutterXs,
+                          children: [
+                            AppPillButton(
+                              label: AppStrings.changeAudio,
+                              variant: AppPillVariant.secondary,
+                              horizontalPadding: AppSpacing.gutterMd,
+                              onPressed: _pickingAudio ? () {} : _pickAudio,
+                            ),
+                            AppPillButton(
+                              label: AppStrings.removeAudio,
+                              variant: AppPillVariant.softSurface,
+                              horizontalPadding: AppSpacing.gutterMd,
+                              onPressed: _clearAudio,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: AppSpacing.gutterXs),
+                Text(
+                  _audioError ?? AppStrings.inputAudioHint,
+                  style: AppTypography.labelSm.copyWith(
+                    color: _audioError != null
+                        ? colors.error
+                        : colors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.gutterLg),
@@ -122,7 +314,9 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                       AppPillButton(
-                        label: AppStrings.saveMantra,
+                        label: _isEditing
+                            ? AppStrings.saveChanges
+                            : AppStrings.saveMantra,
                         variant: AppPillVariant.primary,
                         onPressed: _submit,
                       ),
@@ -133,6 +327,23 @@ class _AddCustomMantraDialogState extends State<AddCustomMantraDialog> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Text(
+      text,
+      style: AppTypography.labelSm.copyWith(
+        color: colors.onSurfaceVariant,
       ),
     );
   }

@@ -8,7 +8,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../viewmodels/mantra_player/mantra_player_bloc.dart';
 import '../../../widgets/app_segmented_control.dart';
 
-/// Combined Speed (0.75× / 1× / 1.25×) and Repeat (11 / 21 / 108) panel.
+/// Spacious stacked Speed (0.75× / 1× / 1.25×) and Repeat (1 / 11 / 21 / 108) panel.
 class SpeedRepeatPanel extends StatelessWidget {
   const SpeedRepeatPanel({
     super.key,
@@ -32,70 +32,52 @@ class SpeedRepeatPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.gutterMd),
+      padding: const EdgeInsets.all(AppSpacing.gutterPanel),
       decoration: BoxDecoration(
         color: colors.surfaceContainer,
         borderRadius: AppRadius.brLg,
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.gutterXs,
-                  ),
-                  child: Text(
-                    AppStrings.speedLabel,
-                    style: AppTypography.labelSm.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.gutterXs),
-                AppSegmentedControl<double>(
-                  options: MantraPlayerBloc.speedOptions,
-                  selected: selectedSpeed,
-                  labelBuilder: _formatSpeed,
-                  onSelected: onSpeedSelected,
-                  showTrack: false,
-                  pillHeight: AppSpacing.compactPillHeight,
-                  useTabularNums: true,
-                ),
-              ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutterXs),
+            child: Text(
+              AppStrings.speedLabel,
+              style: AppTypography.labelSm.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
           ),
-          const SizedBox(width: AppSpacing.gutterMd),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.gutterXs,
-                  ),
-                  child: Text(
-                    AppStrings.repeatLabel,
-                    style: AppTypography.labelSm.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.gutterXs),
-                AppSegmentedControl<int>(
-                  options: MantraPlayerBloc.repeatOptions,
-                  selected: selectedRepeat,
-                  labelBuilder: (value) => '$value',
-                  onSelected: onRepeatSelected,
-                  showTrack: false,
-                  pillHeight: AppSpacing.compactPillHeight,
-                  useTabularNums: true,
-                ),
-              ],
+          const SizedBox(height: AppSpacing.gutterXs),
+          AppSegmentedControl<double>(
+            options: MantraPlayerBloc.speedOptions,
+            selected: selectedSpeed,
+            labelBuilder: _formatSpeed,
+            onSelected: onSpeedSelected,
+            backgroundColor: colors.surface,
+            pillHeight: AppSpacing.compactPillHeight,
+            useTabularNums: true,
+          ),
+          const SizedBox(height: AppSpacing.gutterMd),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutterXs),
+            child: Text(
+              AppStrings.repeatLabel,
+              style: AppTypography.labelSm.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
+          ),
+          const SizedBox(height: AppSpacing.gutterXs),
+          AppSegmentedControl<int>(
+            options: MantraPlayerBloc.repeatOptions,
+            selected: selectedRepeat,
+            labelBuilder: (value) => '$value',
+            onSelected: onRepeatSelected,
+            backgroundColor: colors.surface,
+            pillHeight: AppSpacing.compactPillHeight,
+            useTabularNums: true,
           ),
         ],
       ),
